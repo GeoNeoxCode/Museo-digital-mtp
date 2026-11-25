@@ -1,0 +1,17 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Compiled binaries
+*.exe
+*.o
+*.obj
+
+# IDE & Editor configs
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
