@@ -9,8 +9,16 @@
 
 // Variable global para acceder a la instancia activa de Pannellum
 let pannellumViewer = null;
+const STORAGE_KEY_BLUEPRINTS = 'colegio3d_uploaded_blueprints_v1';
 
-// --- 1. Base de Datos del Museo de Planos Técnicos CAD ---
+const CATEGORY_LABELS = {
+  mecanica: 'Mecánica & Engranajes',
+  robotica: 'Robótica & Cinemática',
+  electronica: 'Electrónica & Potencia',
+  neumatica: 'Sistemas Neumáticos'
+};
+
+// --- 1. Base de Datos del Museo y Galería de Planos Técnicos CAD ---
 const BLUEPRINTS_DATA = [
   {
     id: 'mec-01',
@@ -18,11 +26,20 @@ const BLUEPRINTS_DATA = [
     title: 'Tren de Engranajes Planetario Epicicloidal',
     code: 'PLANO: MEC-01A',
     scale: '1:2.5',
+    format: 'A2 (420 × 594 mm)',
     author: 'Taller de Mecanizado',
     date: 'Octubre 2024',
     norm: 'ISO 53 / DIN 867',
+    material: 'Acero AISI 4140 Recocido',
+    tolerance: 'ISO 2768-m / H7-g6 (±0.05 mm)',
+    projection: 'Primer Diedro (Método Europeo ISO-E)',
     image: 'assets/blueprint-gear.svg',
-    description: 'Diseño geométrico de corona dentada y satélites con módulo normal m = 2.5 mm. Especificación de tolerancias dimensionales H7/g6 y tratamiento térmico superficial de nitrurado.'
+    description: 'Diseño geométrico de corona dentada y satélites con módulo normal m = 2.5 mm. Especificación de tolerancias dimensionales H7/g6 y tratamiento térmico superficial de nitrurado.',
+    notes: [
+      'Dureza superficial requerida tras temple: 52 - 56 HRC.',
+      'Ángulo de presión normalizado de 20° según norma ISO 53.',
+      'Rugosidad superficial en flancos de diente: Ra 0.8 µm.'
+    ]
   },
   {
     id: 'rob-04',
@@ -30,11 +47,20 @@ const BLUEPRINTS_DATA = [
     title: 'Cinemática de Brazo Articulado 4-DOF',
     code: 'PLANO: ROB-04X',
     scale: '1:5',
+    format: 'A1 (594 × 841 mm)',
     author: 'Laboratorio de Robótica',
     date: 'Noviembre 2024',
     norm: 'Denavit-Hartenberg / ISO 9787',
+    material: 'Duraluminio 7075-T6 Anodizado',
+    tolerance: 'Repetibilidad ±0.15 mm',
+    projection: 'Primer Diedro (Método Europeo ISO-E)',
     image: 'assets/blueprint-robot.svg',
-    description: 'Envolvente de trabajo espacial y dimensionamiento estructural de eslabones en duraluminio 7075-T6. Incluye cálculo de momentos de inercia y pares motores en cada articulación.'
+    description: 'Envolvente de trabajo espacial y dimensionamiento estructural de eslabones en duraluminio 7075-T6. Incluye cálculo de momentos de inercia y pares motores en cada articulación.',
+    notes: [
+      'Actuadores: Servomotores NEMA 23 con reductor planetario 10:1.',
+      'Alcance radial máximo verificado: R_MAX = 420 mm.',
+      'Carga útil máxima admisible en el efector final: 1.80 kg.'
+    ]
   },
   {
     id: 'elec-02',
@@ -42,11 +68,20 @@ const BLUEPRINTS_DATA = [
     title: 'Etapa de Potencia Puente H MOSFET 48V',
     code: 'PLANO: ELEC-02C',
     scale: 'N/A (Esquemático)',
+    format: 'A3 (297 × 420 mm)',
     author: 'Cátedra de Electrónica',
     date: 'Diciembre 2024',
     norm: 'IEEE Std 315 / IEC 60617',
+    material: 'PCB Fibra de Vidrio FR-4 (2 oz Cu)',
+    tolerance: 'Aislamiento galvánico 2.5 kVrms',
+    projection: 'Diagrama Esquemático Unifilar',
     image: 'assets/blueprint-circuit.svg',
-    description: 'Diagrama circuital para control bidireccional PWM de motores DC de alta corriente con aislamiento galvánico optoacoplado y protección térmica por termistor NTC.'
+    description: 'Diagrama circuital para control bidireccional PWM de motores DC de alta corriente con aislamiento galvánico optoacoplado y protección térmica por termistor NTC.',
+    notes: [
+      'Alimentación lógica regulada a 3.3V / 5.0V DC desde MCU STM32/ESP32.',
+      'Bus de potencia industrial 24V - 48V DC hasta 25A continuos.',
+      'Tiempo muerto programable (Dead-Time): 250 ns para evitar shoot-through.'
+    ]
   },
   {
     id: 'pneu-03',
@@ -54,13 +89,49 @@ const BLUEPRINTS_DATA = [
     title: 'Circuito Electroneumático Cilindro 5/2',
     code: 'PLANO: PNEU-03',
     scale: '1:1',
+    format: 'A4 (210 × 297 mm)',
     author: 'Bancos de Neumática',
     date: 'Septiembre 2024',
     norm: 'ISO 1219-1 / CETOP',
+    material: 'Tubo Poliuretano Ø6 mm / Aluminio',
+    tolerance: 'Presión nominal 6.0 bar (4 - 8 bar)',
+    projection: 'Esquema Funcional ISO 1219',
     image: 'assets/blueprint-pneumatic.svg',
-    description: 'Esquema de conexiones de aire comprimido con unidad de mantenimiento FRL, válvula biestable pilotada 24V DC y amortiguación neumática de fin de carrera regulable.'
+    description: 'Esquema de conexiones de aire comprimido con unidad de mantenimiento FRL, válvula biestable pilotada 24V DC y amortiguación neumática de fin de carrera regulable.',
+    notes: [
+      'Cilindro de doble efecto: carrera 150 mm y diámetro de émbolo 32 mm.',
+      'Electroválvula 5/2 biestable con bobinas Y1 / Y2 a 24V DC.',
+      'Requiere aire comprimido seco y filtrado a 5 µm desde unidad FRL.'
+    ]
   }
 ];
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getUploadedBlueprints() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_BLUEPRINTS);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveUploadedBlueprints(list) {
+  localStorage.setItem(STORAGE_KEY_BLUEPRINTS, JSON.stringify(list));
+}
+
+function getAllBlueprints() {
+  return [...getUploadedBlueprints(), ...BLUEPRINTS_DATA];
+}
 
 // --- 2. Enrutador SPA y Navegación Móvil ---
 class AppRouter {
@@ -121,7 +192,7 @@ class AppRouter {
 
   handleHashChange() {
     let hash = window.location.hash.replace('#', '').trim();
-    if (!hash || !['inicio', 'colegio-3d', 'nosotros'].includes(hash)) {
+    if (!hash || !['inicio', 'colegio-3d', 'galeria', 'nosotros'].includes(hash)) {
       hash = 'inicio';
     }
 
@@ -153,6 +224,7 @@ class AppRouter {
     const titles = {
       'inicio': 'Inicio • Colegio 3D y Museo',
       'colegio-3d': 'Recorrido 360° y Museo Técnico • Colegio 3D',
+      'galeria': 'Galería de Planos CAD • Colegio 3D y Museo',
       'nosotros': 'Nosotros y Equipo Mecatrónica • Colegio 3D'
     };
     document.title = titles[viewId] || 'Colegio 3D y Museo';
@@ -189,7 +261,12 @@ class AppRouter {
   }
 }
 
-// --- 3. Inicialización e Integración de Pannellum 360 Viewer ---
+// --- 3. Inicialización e Integración de Pannellum (Recorrido Parcial 180°) ---
+let currentSalaId = null;
+let currentEscenaId = null;
+let isDebugMode = false;
+let lastCapturedSnippet = '';
+
 function initPannellumViewer() {
   const panoramaContainer = document.getElementById('panorama-360');
   if (!panoramaContainer) return;
@@ -201,83 +278,118 @@ function initPannellumViewer() {
     corsNotice.style.display = 'flex';
   }
 
-  // Comprobar que la librería Pannellum esté disponible vía CDN
   if (typeof pannellum === 'undefined') {
     console.error('Error: La librería Pannellum no se cargó correctamente desde el CDN.');
-    showToast('Error cargando el motor 360. Verifica tu conexión a Internet.');
+    showToast('Error cargando el motor Pannellum. Verifica tu conexión a Internet.');
     return;
   }
 
-  try {
-    /**
-     * Configuración del visor 360 Pannellum:
-     * - Panorama: assets/panoramas/cuarto.jpg
-     * - Puntos de interés (Hotspots) interactivos con coordenadas de pitch y yaw
-     * - Al hacer clic en un hotspot, se abre la ventana modal con información de Dibujo Técnico
-     */
-    pannellumViewer = pannellum.viewer('panorama-360', {
-      type: 'equirectangular',
-      panorama: 'assets/panoramas/cuarto.jpg',
-      autoLoad: true,
-      autoRotate: -0.6,
-      compass: true,
-      showZoomCtrl: false,        // Conectado a los botones técnicos del HUD
-      showFullscreenCtrl: false,  // Conectado al botón técnico del HUD
-      mouseZoom: true,
-      touchPan: true,
-      hfov: 100,
-      minHfov: 45,
-      maxHfov: 120,
-      pitch: 0,
-      yaw: 0,
-      hotSpotDebug: false,
-      hotSpots: [
-        {
-          id: 'hs-formatos-iso',
-          pitch: -2.0,
-          yaw: 18.0,
-          type: 'info',
-          text: 'Estación 01: Normas ISO y Formatos Normalizados (A4)',
-          clickHandlerFunc: function (evt, args) {
-            if (evt && evt.stopPropagation) evt.stopPropagation();
-            openTechnicalDrawingModal('tab-formatos');
-          },
-          clickHandlerArgs: 'tab-formatos',
-          cssClass: 'custom-tech-hotspot'
+  if (!window.TOUR_CONFIG || !window.TOUR_CONFIG.salas) {
+    console.error('Error: No se encontró la configuración en js/tour-data.js.');
+    return;
+  }
+
+  const config = window.TOUR_CONFIG;
+  const limites = config.limitesVista;
+  currentSalaId = config.salaInicial;
+  const salaActual = config.salas[currentSalaId];
+  currentEscenaId = config.escenaInicial;
+
+  if (!salaActual || !salaActual.escenas) {
+    console.error('Error: La sala configurada no existe en TOUR_CONFIG.');
+    return;
+  }
+
+  // Construir el diccionario de escenas para Pannellum desde tour-data.js
+  const pannellumScenes = {};
+  Object.keys(salaActual.escenas).forEach((escenaId) => {
+    const escena = salaActual.escenas[escenaId];
+
+    // Convertir los hotspots legibles de tour-data.js al formato de Pannellum
+    const mappedHotspots = (escena.hotspots || []).map((hs, index) => {
+      let cssClass = 'custom-tech-hotspot';
+      if (hs.tipo === 'avance') {
+        cssClass = 'hotspot-avance';
+      } else if (hs.tipo === 'giro') {
+        cssClass = hs.direccion === 'izquierda'
+          ? 'hotspot-giro hotspot-giro-izquierda'
+          : 'hotspot-giro hotspot-giro-derecha';
+      }
+
+      return {
+        id: `${escenaId}-hs-${index}`,
+        pitch: hs.pitch,
+        yaw: hs.yaw,
+        type: 'info',
+        cssClass: cssClass,
+        createTooltipFunc: function (hotSpotDiv, args) {
+          const visual = document.createElement('span');
+          visual.className = 'hotspot-visual-core';
+
+          const tip = document.createElement('span');
+          tip.className = 'hotspot-pill-tip';
+          tip.textContent = args.texto;
+
+          hotSpotDiv.appendChild(visual);
+          hotSpotDiv.appendChild(tip);
         },
-        {
-          id: 'hs-acotacion-iso',
-          pitch: 4.5,
-          yaw: -60.0,
-          type: 'info',
-          text: 'Estación 02: Sistemas de Acotación y Tolerancias (ISO 129)',
-          clickHandlerFunc: function (evt, args) {
-            if (evt && evt.stopPropagation) evt.stopPropagation();
-            openTechnicalDrawingModal('tab-acotacion');
-          },
-          clickHandlerArgs: 'tab-acotacion',
-          cssClass: 'custom-tech-hotspot'
-        },
-        {
-          id: 'hs-lineas-iso',
-          pitch: -6.0,
-          yaw: 135.0,
-          type: 'info',
-          text: 'Estación 03: Tipos de Líneas y Proyección Diédrica (ISO 128)',
-          clickHandlerFunc: function (evt, args) {
-            if (evt && evt.stopPropagation) evt.stopPropagation();
-            openTechnicalDrawingModal('tab-lineas');
-          },
-          clickHandlerArgs: 'tab-lineas',
-          cssClass: 'custom-tech-hotspot'
+        createTooltipArgs: { texto: hs.texto },
+        clickHandlerFunc: function (evt) {
+          if (evt && evt.stopPropagation) evt.stopPropagation();
+          if (hs.destino && salaActual.escenas[hs.destino]) {
+            goToTourScene(
+              hs.destino,
+              typeof hs.targetPitch === 'number' ? hs.targetPitch : 0,
+              typeof hs.targetYaw === 'number' ? hs.targetYaw : 0
+            );
+          }
         }
-      ]
+      };
     });
 
-    // Control de eventos de Pannellum
+    pannellumScenes[escenaId] = {
+      type: 'equirectangular',
+      panorama: escena.imagen,
+      // Límites estrictos para panorámica parcial de ~180° (evita bordes/techo/suelo)
+      haov: limites.haov,
+      vaov: limites.vaov,
+      minYaw: limites.minYaw,
+      maxYaw: limites.maxYaw,
+      minPitch: limites.minPitch,
+      maxPitch: limites.maxPitch,
+      hfov: limites.hfovInicial,
+      minHfov: limites.minHfov,
+      maxHfov: limites.maxHfov,
+      pitch: escena.pitchInicial || 0,
+      yaw: escena.yawInicial || 0,
+      hotSpots: mappedHotspots
+    };
+  });
+
+  try {
+    pannellumViewer = pannellum.viewer('panorama-360', {
+      default: {
+        firstScene: currentEscenaId,
+        autoLoad: true,
+        sceneFadeDuration: 450,
+        compass: false,
+        showZoomCtrl: false,
+        showFullscreenCtrl: false,
+        mouseZoom: true,
+        touchPan: true,
+        autoRotate: 0
+      },
+      scenes: pannellumScenes
+    });
+
     pannellumViewer.on('load', () => {
       if (corsNotice) corsNotice.style.display = 'none';
-      showToast('Panorama 360° cargado con éxito');
+      updateTourHUD();
+    });
+
+    pannellumViewer.on('scenechange', (newSceneId) => {
+      currentEscenaId = newSceneId;
+      updateTourHUD();
     });
 
     pannellumViewer.on('error', (err) => {
@@ -285,40 +397,58 @@ function initPannellumViewer() {
       if (corsNotice) corsNotice.style.display = 'flex';
     });
 
-    // Conectar botones de la barra de herramientas del HUD
+    updateTourHUD();
     setupViewerControls();
-
-    // Iniciar bucle de telemetría de coordenadas (Yaw, Pitch, Hfov)
+    setupDebugMode(panoramaContainer);
     startTelemetryLoop();
-
-    // Delegación adicional de eventos para asegurar el clic sobre tooltips en dispositivos táctiles
-    panoramaContainer.addEventListener('click', (e) => {
-      const tooltip = e.target.closest('.pnlm-tooltip, .pnlm-hotspot');
-      if (tooltip) {
-        openTechnicalDrawingModal('tab-formatos');
-      }
-    });
-
   } catch (err) {
     console.error('Error inicializando Pannellum:', err);
   }
 }
 
+function goToTourScene(escenaId, targetPitch = 0, targetYaw = 0) {
+  if (!pannellumViewer) return;
+  const sala = window.TOUR_CONFIG.salas[currentSalaId];
+  const escena = sala && sala.escenas[escenaId];
+  if (!escena) return;
+
+  currentEscenaId = escenaId;
+  playTechTone(720, 0.08, 'triangle');
+  pannellumViewer.loadScene(escenaId, targetPitch, targetYaw, window.TOUR_CONFIG.limitesVista.hfovInicial);
+  updateTourHUD();
+}
+
+function updateTourHUD() {
+  const sala = window.TOUR_CONFIG && window.TOUR_CONFIG.salas[currentSalaId];
+  const escena = sala && sala.escenas[currentEscenaId];
+  if (!sala || !escena) return;
+
+  const badgeEl = document.getElementById('hud-scene-badge');
+  const nameEl = document.getElementById('hud-scene-name');
+  if (badgeEl) badgeEl.textContent = sala.etiqueta;
+  if (nameEl) nameEl.textContent = escena.titulo;
+
+  // Resaltar el punto activo en la barra inferior
+  const pointButtons = document.querySelectorAll('#tour-points-bar [data-point]');
+  pointButtons.forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-point') === escena.puntoId);
+  });
+}
+
 // Configuración de los botones de interacción con el visor Pannellum
 function setupViewerControls() {
+  const limites = window.TOUR_CONFIG.limitesVista;
   const btnZoomIn = document.getElementById('btn-zoom-in');
   const btnZoomOut = document.getElementById('btn-zoom-out');
   const btnReset = document.getElementById('btn-reset-view');
   const btnFullscreen = document.getElementById('btn-fullscreen');
-  const btnAutoRotate = document.getElementById('btn-autorotate');
-
-  let isAutoRotating = true;
+  const btnFlip180 = document.getElementById('btn-flip-180');
 
   if (btnZoomIn) {
     btnZoomIn.addEventListener('click', () => {
       if (!pannellumViewer) return;
       const currentHfov = pannellumViewer.getHfov();
-      pannellumViewer.setHfov(Math.max(45, currentHfov - 12));
+      pannellumViewer.setHfov(Math.max(limites.minHfov, currentHfov - 10));
     });
   }
 
@@ -326,31 +456,15 @@ function setupViewerControls() {
     btnZoomOut.addEventListener('click', () => {
       if (!pannellumViewer) return;
       const currentHfov = pannellumViewer.getHfov();
-      pannellumViewer.setHfov(Math.min(120, currentHfov + 12));
+      pannellumViewer.setHfov(Math.min(limites.maxHfov, currentHfov + 10));
     });
   }
 
   if (btnReset) {
     btnReset.addEventListener('click', () => {
       if (!pannellumViewer) return;
-      pannellumViewer.lookAt(0, 0, 100, 1000);
-      showToast('Orientación 360° reiniciada');
-    });
-  }
-
-  if (btnAutoRotate) {
-    btnAutoRotate.addEventListener('click', () => {
-      if (!pannellumViewer) return;
-      if (isAutoRotating) {
-        pannellumViewer.stopAutoRotate();
-        btnAutoRotate.classList.remove('active');
-        showToast('Rotación automática pausada');
-      } else {
-        pannellumViewer.startAutoRotate(-0.8);
-        btnAutoRotate.classList.add('active');
-        showToast('Rotación automática activa');
-      }
-      isAutoRotating = !isAutoRotating;
+      pannellumViewer.lookAt(0, 0, limites.hfovInicial, 800);
+      showToast('Vista centrada');
     });
   }
 
@@ -361,35 +475,94 @@ function setupViewerControls() {
     });
   }
 
-  // Botones de enfoque rápido a las estaciones de dibujo técnico
-  const lookButtons = document.querySelectorAll('[data-look]');
-  lookButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetLook = btn.getAttribute('data-look');
-      lookButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      if (!pannellumViewer) return;
-
-      switch (targetLook) {
-        case 'formatos':
-          pannellumViewer.lookAt(-2.0, 18.0, 85, 1200);
-          showToast('Enfocando: Estación de Formatos A4');
-          break;
-        case 'acotacion':
-          pannellumViewer.lookAt(4.5, -60.0, 85, 1200);
-          showToast('Enfocando: Estación de Acotación');
-          break;
-        case 'lineas':
-          pannellumViewer.lookAt(-6.0, 135.0, 85, 1200);
-          showToast('Enfocando: Estación de Líneas y Vistas');
-          break;
-        case 'general':
-          pannellumViewer.lookAt(0, 0, 100, 1200);
-          showToast('Vista panorámica general');
-          break;
+  if (btnFlip180) {
+    btnFlip180.addEventListener('click', () => {
+      const sala = window.TOUR_CONFIG.salas[currentSalaId];
+      const escena = sala && sala.escenas[currentEscenaId];
+      if (escena && escena.opuestoId) {
+        goToTourScene(escena.opuestoId, 0, 0);
+        showToast('Girando 180° al lado opuesto');
       }
     });
+  }
+
+  // Botones inferiores para saltar entre Punto 1, Punto 2 y Punto 3
+  const pointButtons = document.querySelectorAll('#tour-points-bar [data-point]');
+  pointButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pointId = btn.getAttribute('data-point');
+      const sala = window.TOUR_CONFIG.salas[currentSalaId];
+      const punto = sala.puntosNavegacion.find(p => p.puntoId === pointId);
+      if (!punto) return;
+
+      const escenaActual = sala.escenas[currentEscenaId];
+      const destino = (escenaActual && escenaActual.lado === 'atras')
+        ? punto.escenaAtras
+        : punto.escenaFrente;
+
+      goToTourScene(destino, 0, 0);
+      showToast(`Moviendo a ${punto.titulo}`);
+    });
+  });
+}
+
+// Modo Ayuda / Debug para leer pitch y yaw en consola y en pantalla al hacer clic
+function setupDebugMode(panoramaContainer) {
+  const btnDebug = document.getElementById('btn-debug-coords');
+  const debugPanel = document.getElementById('debug-coords-panel');
+  const debugCrosshair = document.getElementById('debug-crosshair');
+  const centerReadout = document.getElementById('debug-center-readout');
+  const clickReadout = document.getElementById('debug-click-readout');
+  const btnCopy = document.getElementById('btn-copy-coords');
+
+  if (btnDebug) {
+    btnDebug.addEventListener('click', () => {
+      isDebugMode = !isDebugMode;
+      btnDebug.setAttribute('aria-pressed', String(isDebugMode));
+      btnDebug.textContent = isDebugMode ? 'Modo Debug: ON' : 'Modo Debug: OFF';
+      btnDebug.classList.toggle('btn-amber', isDebugMode);
+      btnDebug.classList.toggle('btn-secondary', !isDebugMode);
+
+      if (debugPanel) debugPanel.hidden = !isDebugMode;
+      if (debugCrosshair) debugCrosshair.hidden = !isDebugMode;
+
+      showToast(isDebugMode
+        ? 'Modo Debug activo: haz clic en el visor para leer pitch y yaw'
+        : 'Modo Debug desactivado');
+    });
+  }
+
+  if (btnCopy) {
+    btnCopy.addEventListener('click', async () => {
+      if (!lastCapturedSnippet) return;
+      try {
+        await navigator.clipboard.writeText(lastCapturedSnippet);
+        showToast(`Copiado: ${lastCapturedSnippet}`);
+      } catch (err) {
+        showToast(lastCapturedSnippet);
+      }
+    });
+  }
+
+  panoramaContainer.addEventListener('click', (e) => {
+    if (!isDebugMode || !pannellumViewer) return;
+
+    const centerPitch = Number(pannellumViewer.getPitch().toFixed(2));
+    const centerYaw = Number(pannellumViewer.getYaw().toFixed(2));
+    const clickCoords = pannellumViewer.mouseEventToCoords(e);
+    const clickPitch = clickCoords ? Number(clickCoords[0].toFixed(2)) : centerPitch;
+    const clickYaw = clickCoords ? Number(clickCoords[1].toFixed(2)) : centerYaw;
+
+    lastCapturedSnippet = `pitch: ${centerPitch}, yaw: ${centerYaw}`;
+
+    if (centerReadout) {
+      centerReadout.innerHTML = `<strong>Centro pantalla:</strong> pitch: <code>${centerPitch}</code>, yaw: <code>${centerYaw}</code>`;
+    }
+    if (clickReadout) {
+      clickReadout.innerHTML = `<strong>Punto clicado:</strong> pitch: <code>${clickPitch}</code>, yaw: <code>${clickYaw}</code> (Escena: <code>${currentEscenaId}</code>)`;
+    }
+
+    console.log(`[DEBUG ${currentEscenaId}] Centro pantalla -> pitch: ${centerPitch}, yaw: ${centerYaw} | Clic exacto -> pitch: ${clickPitch}, yaw: ${clickYaw}`);
   });
 }
 
@@ -458,26 +631,40 @@ function switchModalTab(tabId) {
   });
 }
 
-// --- 5. Gestor de la Galería del Museo de Planos CAD ---
+// --- 5. Gestor de la Galería de Planos, Carga y Museo CAD ---
 class BlueprintMuseumManager {
   constructor() {
-    this.grid = document.getElementById('blueprint-grid');
-    this.filterButtons = document.querySelectorAll('.filter-pill');
-    this.currentFilter = 'all';
+    this.museumGrid = document.getElementById('blueprint-grid');
+    this.galleryGrid = document.getElementById('gallery-grid');
+    this.galleryCount = document.getElementById('gallery-count');
+
+    this.museumFilterButtons = document.querySelectorAll('#subview-museum .filter-pill');
+    this.galleryFilterButtons = document.querySelectorAll('#gallery-filters .filter-pill');
+
+    this.museumFilter = 'all';
+    this.galleryFilter = 'all';
 
     this.init();
   }
 
   init() {
-    this.renderBlueprints();
+    this.renderAll();
 
-    this.filterButtons.forEach(btn => {
+    this.museumFilterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-filter');
-        this.filterButtons.forEach(b => b.classList.remove('active'));
+        this.museumFilterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        this.currentFilter = cat;
-        this.renderBlueprints();
+        this.museumFilter = btn.getAttribute('data-filter');
+        this.renderGrid(this.museumGrid, this.museumFilter);
+      });
+    });
+
+    this.galleryFilterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.galleryFilterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.galleryFilter = btn.getAttribute('data-filter');
+        this.renderGrid(this.galleryGrid, this.galleryFilter, true);
       });
     });
 
@@ -506,59 +693,350 @@ class BlueprintMuseumManager {
     });
   }
 
-  renderBlueprints() {
-    if (!this.grid) return;
-    this.grid.innerHTML = '';
+  renderAll() {
+    this.renderGrid(this.museumGrid, this.museumFilter, false);
+    this.renderGrid(this.galleryGrid, this.galleryFilter, true);
+  }
 
-    const filtered = this.currentFilter === 'all'
-      ? BLUEPRINTS_DATA
-      : BLUEPRINTS_DATA.filter(item => item.category === this.currentFilter);
+  renderGrid(container, activeFilter, isGallery = false) {
+    if (!container) return;
+    container.innerHTML = '';
+
+    const allBlueprints = getAllBlueprints();
+    const filtered = activeFilter === 'all'
+      ? allBlueprints
+      : allBlueprints.filter(item => item.category === activeFilter);
+
+    if (isGallery && this.galleryCount) {
+      this.galleryCount.textContent = String(filtered.length);
+    }
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="corner-frame" style="grid-column:1/-1; padding:2.5rem; text-align:center;">
+          <p style="color:var(--text-secondary); font-size:0.95rem;">
+            No hay planos registrados en esta categoría todavía. Usa el botón <strong>Subir Nuevo Plano</strong> para agregar uno.
+          </p>
+        </div>
+      `;
+      return;
+    }
 
     filtered.forEach(bp => {
       const card = document.createElement('article');
       card.className = 'blueprint-card corner-frame';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Abrir especificaciones de ${bp.title}`);
+
+      const safeTitle = escapeHtml(bp.title);
+      const safeCode = escapeHtml(bp.code);
+      const safeScale = escapeHtml(bp.scale);
+      const safeNorm = escapeHtml(bp.norm);
+      const safeAuthor = escapeHtml(bp.author);
+      const safeFormat = escapeHtml(bp.format || 'A4 (210 × 297 mm)');
+
       card.innerHTML = `
         <div class="blueprint-preview-box">
-          <img src="${bp.image}" alt="${bp.title}" loading="lazy">
+          <img src="${bp.image}" alt="Vista previa de ${safeTitle}" loading="lazy">
           <div class="blueprint-badge-layer">
-            <span class="badge-tech">${bp.code}</span>
-            <span class="badge-tech badge-amber">${bp.scale}</span>
+            <span class="badge-tech">${safeCode}</span>
+            <span class="badge-tech badge-amber">${safeScale}</span>
+          </div>
+          <div class="blueprint-preview-overlay">
+            <span class="preview-cta-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              Abrir Especificaciones
+            </span>
           </div>
         </div>
         <div class="blueprint-info">
-          <h3 class="blueprint-title">${bp.title}</h3>
+          <h3 class="blueprint-title">${safeTitle}</h3>
           <div class="blueprint-meta">
-            <div><strong>NORMA:</strong> ${bp.norm}</div>
-            <div><strong>ÁREA:</strong> ${bp.author}</div>
+            <div><strong>FORMATO:</strong> ${safeFormat}</div>
+            <div><strong>NORMA:</strong> ${safeNorm}</div>
           </div>
-          <p class="blueprint-desc">${bp.description}</p>
-          <button class="btn btn-secondary btn-sm" style="margin-top:auto;" onclick="openBlueprintModal('${bp.id}')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-            </svg>
-            Inspeccionar Cotas y Detalles
-          </button>
+          <p class="blueprint-desc" style="font-size:0.82rem; color:var(--text-muted);">
+            Responsable: ${safeAuthor}
+          </p>
         </div>
       `;
-      this.grid.appendChild(card);
+
+      // Al hacer clic en cualquier parte de la vista previa del plano se abre su ventana exclusiva
+      card.addEventListener('click', () => openBlueprintModal(bp.id));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBlueprintModal(bp.id);
+        }
+      });
+
+      container.appendChild(card);
     });
   }
 }
 
-// Modal de Inspección de Planos a Pantalla Completa
+// Gestor del Formulario de Carga de Planos en la Galería
+class GalleryUploadManager {
+  constructor() {
+    this.panel = document.getElementById('upload-blueprint-panel');
+    this.btnToggle = document.getElementById('btn-toggle-upload');
+    this.btnClose = document.getElementById('btn-close-upload');
+    this.btnCancel = document.getElementById('btn-cancel-upload');
+    this.form = document.getElementById('upload-blueprint-form');
+    this.fileInput = document.getElementById('bp-file-input');
+    this.dropzone = document.getElementById('bp-dropzone');
+    this.previewImg = document.getElementById('bp-upload-preview');
+    this.placeholder = document.getElementById('bp-dropzone-placeholder');
+    this.fileNameLabel = document.getElementById('bp-file-name');
+
+    this.uploadedImageDataUrl = '';
+
+    if (this.form) {
+      this.init();
+    }
+  }
+
+  init() {
+    if (this.btnToggle) {
+      this.btnToggle.addEventListener('click', () => {
+        const isHidden = this.panel.hasAttribute('hidden');
+        this.setPanelVisible(isHidden);
+      });
+    }
+
+    if (this.btnClose) {
+      this.btnClose.addEventListener('click', () => this.setPanelVisible(false));
+    }
+
+    if (this.btnCancel) {
+      this.btnCancel.addEventListener('click', () => {
+        this.resetForm();
+        this.setPanelVisible(false);
+      });
+    }
+
+    if (this.fileInput) {
+      this.fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) this.handleFile(file);
+      });
+    }
+
+    if (this.dropzone) {
+      ['dragenter', 'dragover'].forEach(evtName => {
+        this.dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          this.dropzone.classList.add('drag-over');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        this.dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          this.dropzone.classList.remove('drag-over');
+        });
+      });
+
+      this.dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) {
+          this.handleFile(file);
+        }
+      });
+    }
+
+    this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+  }
+
+  setPanelVisible(visible) {
+    if (!this.panel || !this.btnToggle) return;
+    if (visible) {
+      this.panel.removeAttribute('hidden');
+      this.btnToggle.setAttribute('aria-expanded', 'true');
+    } else {
+      this.panel.setAttribute('hidden', '');
+      this.btnToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  handleFile(file) {
+    if (!file.type.startsWith('image/') && !file.name.toLowerCase().endsWith('.svg')) {
+      showToast('Por favor selecciona una imagen válida (SVG, PNG, JPG o WEBP).');
+      return;
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+      showToast('El archivo supera 3 MB. Reduce su tamaño para guardarlo en el navegador.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      this.uploadedImageDataUrl = ev.target.result;
+      if (this.previewImg) {
+        this.previewImg.src = this.uploadedImageDataUrl;
+        this.previewImg.hidden = false;
+      }
+      if (this.placeholder) {
+        this.placeholder.style.display = 'none';
+      }
+      if (this.fileNameLabel) {
+        this.fileNameLabel.textContent = `Archivo listo: ${file.name}`;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  handleSubmit(e) {
+    e.preventDefault();
+
+    if (!this.uploadedImageDataUrl) {
+      showToast('Selecciona o arrastra la imagen del plano antes de guardar.');
+      return;
+    }
+
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    const title = document.getElementById('bp-title').value.trim();
+    const code = document.getElementById('bp-code').value.trim();
+    const category = document.getElementById('bp-category').value;
+    const scale = document.getElementById('bp-scale').value.trim();
+    const format = document.getElementById('bp-format').value;
+    const norm = document.getElementById('bp-norm').value.trim();
+    const material = document.getElementById('bp-material').value.trim() || 'No especificado';
+    const tolerance = document.getElementById('bp-tolerance').value.trim() || 'ISO 2768-m';
+    const author = document.getElementById('bp-author').value.trim();
+    const projection = document.getElementById('bp-projection').value.trim() || 'Primer Diedro (ISO-E)';
+    const description = document.getElementById('bp-description').value.trim();
+
+    const newBlueprint = {
+      id: `user-bp-${Date.now()}`,
+      isCustom: true,
+      category,
+      title,
+      code,
+      scale,
+      format,
+      author,
+      date: formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1),
+      norm,
+      material,
+      tolerance,
+      projection,
+      image: this.uploadedImageDataUrl,
+      description,
+      notes: [
+        `Plano subido a la galería institucional (${formattedDate}).`,
+        `Sistema de proyección registrado: ${projection}.`,
+        `Tolerancia aplicada: ${tolerance}.`
+      ]
+    };
+
+    try {
+      const currentList = getUploadedBlueprints();
+      currentList.unshift(newBlueprint);
+      saveUploadedBlueprints(currentList);
+    } catch (err) {
+      showToast('No se pudo guardar en almacenamiento local (límite de espacio excedido).');
+      return;
+    }
+
+    playTechTone(880, 0.16, 'triangle');
+    if (window.blueprintMuseum) {
+      window.blueprintMuseum.renderAll();
+    }
+
+    this.resetForm();
+    this.setPanelVisible(false);
+    showToast(`Plano "${title}" publicado en la Galería`);
+  }
+
+  resetForm() {
+    this.form.reset();
+    this.uploadedImageDataUrl = '';
+    if (this.previewImg) {
+      this.previewImg.src = '';
+      this.previewImg.hidden = true;
+    }
+    if (this.placeholder) {
+      this.placeholder.style.display = 'flex';
+    }
+    if (this.fileNameLabel) {
+      this.fileNameLabel.textContent = 'Ningún archivo seleccionado';
+    }
+  }
+}
+
+// Estado activo de la ventana exclusiva del plano
+let activeModalBlueprint = null;
+let currentBlueprintZoom = 1;
+
+// Modal Exclusivo del Plano con Vista Previa y Especificaciones Completas
 function openBlueprintModal(blueprintId) {
   playTechTone(900, 0.12, 'sine');
-  const bp = BLUEPRINTS_DATA.find(b => b.id === blueprintId);
+  const bp = getAllBlueprints().find(b => b.id === blueprintId);
   if (!bp) return;
 
   const modal = document.getElementById('modal-blueprint');
   if (!modal) return;
 
+  activeModalBlueprint = bp;
+  currentBlueprintZoom = 1;
+
   document.getElementById('modal-bp-title').textContent = bp.title;
   document.getElementById('modal-bp-code').textContent = bp.code;
+  document.getElementById('modal-bp-category-badge').textContent = CATEGORY_LABELS[bp.category] || bp.category;
+  document.getElementById('modal-bp-desc').textContent = bp.description;
+  document.getElementById('modal-bp-footer-norm').textContent =
+    `NORMA: ${bp.norm} // ${(bp.projection || 'PRIMER DIEDRO (ISO-E)').toUpperCase()}`;
+
   const img = document.getElementById('modal-bp-image');
   img.src = bp.image;
+  img.alt = `Plano técnico: ${bp.title}`;
   img.className = '';
+  applyBlueprintZoom();
+
+  // Rellenar cuadrícula completa de especificaciones
+  const specsGrid = document.getElementById('modal-bp-specs-grid');
+  const specRows = [
+    { label: 'Código de Registro', value: bp.code },
+    { label: 'Especialidad', value: CATEGORY_LABELS[bp.category] || bp.category },
+    { label: 'Escala Principal', value: bp.scale },
+    { label: 'Formato de Lámina', value: bp.format || 'A4 (210 × 297 mm)' },
+    { label: 'Normativa Aplicada', value: bp.norm },
+    { label: 'Material / Medio', value: bp.material || 'Especificado en plano' },
+    { label: 'Tolerancia General', value: bp.tolerance || 'ISO 2768-m' },
+    { label: 'Sistema de Proyección', value: bp.projection || 'Primer Diedro (ISO-E)' },
+    { label: 'Autor / Departamento', value: bp.author },
+    { label: 'Fecha de Registro', value: bp.date || '2026' }
+  ];
+
+  specsGrid.innerHTML = specRows.map(row => `
+    <div class="bp-spec-item">
+      <span class="bp-spec-label">${escapeHtml(row.label)}</span>
+      <span class="bp-spec-val">${escapeHtml(row.value)}</span>
+    </div>
+  `).join('');
+
+  // Rellenar notas de ingeniería
+  const notesBox = document.getElementById('modal-bp-notes-box');
+  const notesList = document.getElementById('modal-bp-notes-list');
+  const notes = Array.isArray(bp.notes) && bp.notes.length > 0
+    ? bp.notes
+    : ['Plano técnico verificado para consulta académica en el Museo Digital.'];
+
+  notesList.innerHTML = notes.map(n => `<li>${escapeHtml(n)}</li>`).join('');
+  notesBox.style.display = 'block';
+
+  // Botón de eliminar disponible solo para planos subidos por el usuario
+  const btnDelete = document.getElementById('btn-delete-bp');
+  if (btnDelete) {
+    btnDelete.style.display = bp.isCustom ? 'inline-flex' : 'none';
+  }
 
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
@@ -570,6 +1048,38 @@ function closeBlueprintModal() {
     modal.classList.remove('active');
     document.body.style.overflow = '';
   }
+}
+
+function zoomBlueprint(delta) {
+  currentBlueprintZoom = Math.max(0.6, Math.min(2.6, +(currentBlueprintZoom + delta).toFixed(2)));
+  applyBlueprintZoom();
+}
+
+function resetBlueprintZoom() {
+  currentBlueprintZoom = 1;
+  applyBlueprintZoom();
+}
+
+function applyBlueprintZoom() {
+  const img = document.getElementById('modal-bp-image');
+  const label = document.getElementById('modal-bp-zoom-label');
+  if (img) {
+    img.style.transform = `scale(${currentBlueprintZoom})`;
+  }
+  if (label) {
+    label.textContent = `${Math.round(currentBlueprintZoom * 100)}%`;
+  }
+}
+
+function deleteCurrentBlueprint() {
+  if (!activeModalBlueprint || !activeModalBlueprint.isCustom) return;
+  const remaining = getUploadedBlueprints().filter(b => b.id !== activeModalBlueprint.id);
+  saveUploadedBlueprints(remaining);
+  closeBlueprintModal();
+  if (window.blueprintMuseum) {
+    window.blueprintMuseum.renderAll();
+  }
+  showToast('Plano eliminado de la galería');
 }
 
 function setBlueprintMode(mode) {
@@ -589,10 +1099,23 @@ function setBlueprintMode(mode) {
 
 function triggerDownload() {
   playTechTone(1100, 0.15, 'triangle');
-  showToast('Iniciando descarga del archivo vectorial SVG...');
-  setTimeout(() => {
-    showToast('Archivo técnico guardado en su dispositivo');
-  }, 1200);
+  if (!activeModalBlueprint || !activeModalBlueprint.image) {
+    showToast('No hay archivo disponible para descargar');
+    return;
+  }
+
+  const link = document.createElement('a');
+  link.href = activeModalBlueprint.image;
+  const safeSlug = (activeModalBlueprint.title || 'plano-tecnico')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+  const isSvg = activeModalBlueprint.image.endsWith('.svg') || activeModalBlueprint.image.startsWith('data:image/svg');
+  link.download = `${safeSlug}.${isSvg ? 'svg' : 'png'}`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  showToast(`Descargando: ${activeModalBlueprint.title}`);
 }
 
 // Modal auxiliar de Hotspot General
@@ -657,8 +1180,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Inicializar visor 360 con Pannellum
   initPannellumViewer();
 
-  // Inicializar museo de planos CAD
+  // Inicializar museo y galería de planos CAD
   window.blueprintMuseum = new BlueprintMuseumManager();
+
+  // Inicializar gestor de carga de nuevos planos
+  window.galleryUpload = new GalleryUploadManager();
 
   // Escuchar selector de pestañas en el modal de dibujo técnico
   const modalTabButtons = document.querySelectorAll('.modal-tab-btn');

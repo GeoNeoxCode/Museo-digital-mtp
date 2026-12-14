@@ -1,26 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <!-- Outer ring & tech marks -->
-  <circle cx="50" cy="50" r="46" stroke="#00f0ff" stroke-width="2" stroke-dasharray="6 3" opacity="0.6"/>
-  <circle cx="50" cy="50" r="40" stroke="#38bdf8" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="50" cy="50" r="46" stroke="#10b981" stroke-width="2" stroke-dasharray="6 3" opacity="0.8"/>
+  <circle cx="50" cy="50" r="40" stroke="#6ee7b7" stroke-width="1.5" opacity="0.6"/>
   
   <!-- Outer gear teeth -->
-  <path d="M47 5 h6 v6 h-6 z M47 89 h6 v6 h-6 z M5 47 h6 v6 h-6 z M89 47 h6 v6 h-6 z M20 20 h5 v5 h-5 z M75 20 h5 v5 h-5 z M20 75 h5 v5 h-5 z M75 75 h5 v5 h-5 z" fill="#00f0ff" opacity="0.8"/>
+  <path d="M47 5 h6 v6 h-6 z M47 89 h6 v6 h-6 z M5 47 h6 v6 h-6 z M89 47 h6 v6 h-6 z M20 20 h5 v5 h-5 z M75 20 h5 v5 h-5 z M20 75 h5 v5 h-5 z M75 75 h5 v5 h-5 z" fill="#ffffff" opacity="0.9"/>
   
   <!-- Caliper / Technical compass / Atom orbits -->
-  <ellipse cx="50" cy="50" rx="32" ry="12" stroke="#ff9900" stroke-width="1.5" transform="rotate(-30 50 50)" opacity="0.85"/>
-  <ellipse cx="50" cy="50" rx="32" ry="12" stroke="#00f0ff" stroke-width="1.5" transform="rotate(30 50 50)" opacity="0.85"/>
+  <ellipse cx="50" cy="50" rx="32" ry="12" stroke="#ffffff" stroke-width="1.5" transform="rotate(-30 50 50)" opacity="0.85"/>
+  <ellipse cx="50" cy="50" rx="32" ry="12" stroke="#6ee7b7" stroke-width="1.5" transform="rotate(30 50 50)" opacity="0.9"/>
   
   <!-- Hexagon center (Mechatronics core) -->
-  <polygon points="50,28 69,39 69,61 50,72 31,61 31,39" stroke="#38bdf8" stroke-width="2" fill="#0b172a" fill-opacity="0.9"/>
-  <polygon points="50,34 64,42 64,58 50,66 36,58 36,42" stroke="#ff9900" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/>
+  <polygon points="50,28 69,39 69,61 50,72 31,61 31,39" stroke="#ffffff" stroke-width="2" fill="#064e3b" fill-opacity="0.95"/>
+  <polygon points="50,34 64,42 64,58 50,66 36,58 36,42" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/>
   
   <!-- 3D Isometric Cube in core -->
-  <path d="M50 38 L62 45 L50 52 L38 45 Z" fill="#00f0ff" opacity="0.7"/>
-  <path d="M38 45 L50 52 L50 64 L38 57 Z" fill="#0284c7" opacity="0.8"/>
-  <path d="M62 45 L50 52 L50 64 L62 57 Z" fill="#38bdf8" opacity="0.9"/>
+  <path d="M50 38 L62 45 L50 52 L38 45 Z" fill="#a7f3d0" opacity="0.95"/>
+  <path d="M38 45 L50 52 L50 64 L38 57 Z" fill="#059669" opacity="0.95"/>
+  <path d="M62 45 L50 52 L50 64 L62 57 Z" fill="#10b981" opacity="0.95"/>
   
   <!-- Center tech dot -->
   <circle cx="50" cy="50" r="2.5" fill="#ffffff"/>
-  <circle cx="50" cy="50" r="1.2" fill="#ff9900"/>
+  <circle cx="50" cy="50" r="1.2" fill="#064e3b"/>
 </svg>
-

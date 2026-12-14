@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Colegio 3D y Museo: Recorrido virtual 360° y museo técnico interactivo de la especialidad de mecatrónica del colegio técnico.">
-  <meta name="theme-color" content="#080c14">
+  <meta name="description"
+    content="Colegio 3D y Museo: Recorrido virtual 360° y museo técnico interactivo de la especialidad de mecatrónica del colegio técnico.">
+  <meta name="theme-color" content="#064e3b">
   <title>Colegio 3D y Museo • Recorrido Virtual y Museo Técnico</title>
 
   <!-- Google Fonts: Inter y JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
 
   <!-- Pannellum 360 Viewer CSS via CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
 
   <!-- Hoja de Estilos Principal -->
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <!-- ======================================================================
@@ -40,25 +45,33 @@
       <nav id="nav-menu" class="nav-menu" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link active" data-view="inicio" aria-current="page">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
           Inicio
         </a>
         <a href="#colegio-3d" class="nav-link" data-view="colegio-3d">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-            <path d="M2 12h20"/>
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
           </svg>
           Colegio 3D
         </a>
+        <a href="#galeria" class="nav-link" data-view="galeria">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          Galería
+        </a>
         <a href="#nosotros" class="nav-link" data-view="nosotros">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </svg>
           Nosotros
         </a>
@@ -66,11 +79,12 @@
 
       <!-- Acciones de Encabezado y Botón Hamburger Móvil -->
       <div class="header-actions">
-        <button class="btn btn-primary btn-sm" data-navigate="colegio-3d" style="display: none; @media(min-width:640px){display:inline-flex;}">
+        <button class="btn btn-header-cta btn-sm header-cta-desktop" data-navigate="colegio-3d">
           Entrar al 3D
         </button>
 
-        <button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-menu">
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menú de navegación" aria-expanded="false"
+          aria-controls="nav-menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -93,43 +107,45 @@
     <section id="inicio" class="view-section active-view" aria-labelledby="hero-heading">
       <div class="container hero-wrapper">
         <div class="hero-grid">
-          
+
           <!-- Columna Izquierda: Introducción y CTA -->
           <div class="hero-content">
             <div>
               <span class="badge-tech">SISTEMA VIRTUAL INSTITUCIONAL • V2.4</span>
             </div>
-            
+
             <h1 id="hero-heading" class="hero-title">
               Explora el Colegio del Futuro: <span class="text-gradient">Recorrido 3D y Museo Técnico</span>
             </h1>
-            
+
             <p class="hero-lead">
-              Bienvenido al gemelo digital interactivo de nuestro colegio técnico. Conoce nuestras aulas, laboratorios de mecatrónica y la colección histórica de planos de ingeniería en una experiencia inmersiva optimizada para cualquier dispositivo.
+              Bienvenido al gemelo digital interactivo de nuestro colegio técnico. Conoce nuestras aulas, laboratorios
+              de mecatrónica y la colección histórica de planos de ingeniería en una experiencia inmersiva optimizada
+              para cualquier dispositivo.
             </p>
 
             <div class="hero-actions">
               <button class="btn btn-primary" data-navigate="colegio-3d">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
+                  <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
                 Iniciar Recorrido 3D
               </button>
 
-              <button class="btn btn-secondary" data-navigate="colegio-3d">
+              <button class="btn btn-secondary" data-navigate="galeria">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                  <line x1="3" y1="9" x2="21" y2="9"/>
-                  <line x1="9" y1="21" x2="9" y2="9"/>
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="21" x2="9" y2="9" />
                 </svg>
-                Museo de Planos CAD
+                Galería de Planos CAD
               </button>
 
               <button class="btn btn-secondary" data-navigate="nosotros">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <polyline points="16 11 18 13 22 9"/>
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <polyline points="16 11 18 13 22 9" />
                 </svg>
                 Conocer al Equipo
               </button>
@@ -168,7 +184,7 @@
 
             <div class="hero-interactive-stage">
               <div class="stage-compass-mesh"></div>
-              
+
               <!-- Gráfico vectorial ilustrativo del brazo mecatrónico -->
               <img src="assets/blueprint-robot.svg" alt="Diagrama de brazo mecatrónico" class="stage-robot-graphic">
 
@@ -195,7 +211,8 @@
           <div class="section-head">
             <span class="badge-tech">CAPACIDADES DE LA PLATAFORMA</span>
             <h2 class="section-title">Estructura Digital de Vanguardia</h2>
-            <p class="section-desc">Diseñada bajo estándares de la industria moderna para vincular la formación técnica de bachillerato con la transformación digital.</p>
+            <p class="section-desc">Diseñada bajo estándares de la industria moderna para vincular la formación técnica
+              de bachillerato con la transformación digital.</p>
           </div>
 
           <div class="features-grid">
@@ -203,14 +220,16 @@
             <div class="feature-card corner-frame">
               <div class="feature-icon-box">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
                 </svg>
               </div>
               <h3 class="feature-title">Recorrido Virtual 360°</h3>
               <p class="feature-text">
-                Navega libremente por los talleres de maquinado CNC, laboratorios de robótica, bancos neumáticos y aulas de teoría mediante interacción táctil y con cursor.
+                Navega libremente por los talleres de maquinado CNC, laboratorios de robótica, bancos neumáticos y aulas
+                de teoría mediante interacción táctil y con cursor.
               </p>
             </div>
 
@@ -218,14 +237,15 @@
             <div class="feature-card corner-frame">
               <div class="feature-icon-box">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                  <polyline points="2 17 12 22 22 17"/>
-                  <polyline points="2 12 12 17 22 12"/>
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
                 </svg>
               </div>
               <h3 class="feature-title">Museo de Dibujo Técnico CAD</h3>
               <p class="feature-text">
-                Catálogo digital de planos normalizados según normas ISO y DIN: trenes de engranes, brazos robóticos, etapas de potencia electrónica y circuitos neumáticos.
+                Catálogo digital de planos normalizados según normas ISO y DIN: trenes de engranes, brazos robóticos,
+                etapas de potencia electrónica y circuitos neumáticos.
               </p>
             </div>
 
@@ -233,13 +253,14 @@
             <div class="feature-card corner-frame">
               <div class="feature-icon-box">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 20h9"/>
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
                 </svg>
               </div>
               <h3 class="feature-title">Puntos de Interés Interactivos</h3>
               <p class="feature-text">
-                Accede a fichas técnicas detalladas de maquinaria, normas de seguridad industrial y demostraciones interactivas con un solo clic sobre cada equipo.
+                Accede a fichas técnicas detalladas de maquinaria, normas de seguridad industrial y demostraciones
+                interactivas con un solo clic sobre cada equipo.
               </p>
             </div>
           </div>
@@ -248,11 +269,12 @@
           <div class="cta-banner corner-frame">
             <span class="badge-tech">EXPERIENCIA INMERSIVA LISTA</span>
             <h2 class="section-title">¿Listo para ingresar al campus virtual?</h2>
-            <p class="section-desc">Interactúa con maquinaria real, consulta especificaciones y experimenta la mecatrónica en primera persona.</p>
+            <p class="section-desc">Interactúa con maquinaria real, consulta especificaciones y experimenta la
+              mecatrónica en primera persona.</p>
             <button class="btn btn-primary" data-navigate="colegio-3d">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <circle cx="12" cy="12" r="10"/>
-                <polygon points="10 8 16 12 10 16 10 8"/>
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10 8 16 12 10 16 10 8" />
               </svg>
               Iniciar Recorrido 3D Ahora
             </button>
@@ -263,67 +285,87 @@
     </section>
 
     <!-- --------------------------------------------------------------------
-         VISTA 2: COLEGIO 3D (RECORRIDO 360° Y MUSEO TÉCNICO)
+         VISTA 2: COLEGIO 3D (LABORATORIO PLANTA BAJA - PANNELLUM)
          -------------------------------------------------------------------- -->
     <section id="colegio-3d" class="view-section" aria-labelledby="tour-heading">
       <div class="container">
-        
-        <!-- Encabezado del visor y selector de subvista -->
+
+        <!-- Encabezado del Recorrido -->
         <div class="tour-view-header">
           <div class="tour-header-titles">
-            <span class="badge-tech">INTERFAZ DE EXPLORACIÓN TÉCNICA</span>
-            <h2 id="tour-heading" class="section-title">Colegio 3D y Museo de Ingeniería</h2>
+            <span class="badge-tech">RECORRIDO VIRTUAL • PANNELLUM</span>
+            <h2 id="tour-heading" class="section-title">Laboratorio planta baja</h2>
+            <p class="section-desc">
+              Explora los 3 puntos del laboratorio. Gira horizontalmente y usa las flechas del pasillo para avanzar o las flechas laterales para girar 180° al lado opuesto.
+            </p>
           </div>
 
-          <!-- Pestañas de Alternancia: Recorrido 360° vs Galería de Planos -->
-          <div class="view-subnav" role="tablist">
-            <button class="subnav-btn active" data-subview="tour" role="tab" aria-selected="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-                <path d="M2 12h20"/>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button id="btn-flip-180" class="btn btn-secondary btn-sm" type="button" title="Cambiar entre vista frontal y trasera de este punto">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
               </svg>
-              Recorrido Virtual 360°
+              Girar 180° (Lado Opuesto)
             </button>
 
-            <button class="subnav-btn" data-subview="museum" role="tab" aria-selected="false">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <path d="M3 9h18M9 21V9"/>
+            <button id="btn-debug-coords" class="btn btn-secondary btn-sm" type="button" aria-pressed="false" title="Mostrar coordenadas pitch y yaw al hacer clic">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="22" y1="12" x2="18" y2="12" />
+                <line x1="6" y1="12" x2="2" y2="12" />
+                <line x1="12" y1="6" x2="12" y2="2" />
+                <line x1="12" y1="22" x2="12" y2="18" />
               </svg>
-              Museo de Dibujo Técnico
+              Modo Debug: OFF
             </button>
           </div>
         </div>
 
         <!-- ==========================================
-             SUBVISTA A: CONTENEDOR DEL VISOR 360° (PANNELLUM)
+             CONTENEDOR DEL VISOR PANORÁMICO (PANNELLUM)
              ========================================== -->
         <div id="subview-tour" class="tour-subview-wrapper">
           <div class="viewport-360-container corner-frame" style="position:relative;">
-            <!-- Contenedor Oficial de Pannellum 360° -->
+            <!-- Contenedor Oficial de Pannellum -->
             <div id="panorama-360"></div>
+
+            <!-- Mira central visible únicamente en Modo Debug -->
+            <div id="debug-crosshair" class="debug-crosshair" hidden aria-hidden="true"></div>
+
+            <!-- Panel de lectura Debug (Coordenadas al hacer clic) -->
+            <div id="debug-coords-panel" class="debug-coords-panel" hidden>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.4rem;">
+                <strong style="color:var(--accent-cyan-dim);">MODO AYUDA • COORDENADAS</strong>
+                <button id="btn-copy-coords" class="btn btn-secondary btn-sm" type="button" style="padding:0.2rem 0.55rem; font-size:0.7rem;">
+                  Copiar
+                </button>
+              </div>
+              <div id="debug-center-readout">Centro pantalla -> pitch: 0, yaw: 0</div>
+              <div id="debug-click-readout" style="color:var(--text-secondary);">Haz clic en la imagen para capturar el punto exacto...</div>
+            </div>
 
             <!-- Sugerencia de interacción / arrastre -->
             <div class="viewer-drag-hint">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M8 7l4-4 4 4M8 17l4 4 4-4M17 8l4 4-4 4M7 8l-4 4 4 4"/>
+                <path d="M8 7l4-4 4 4M8 17l4 4 4-4M17 8l4 4-4 4M7 8l-4 4 4 4" />
               </svg>
-              Arrastra para rotar en 360° • Pulsa las balizas para abrir el Museo de Dibujo Técnico
+              Arrastra de izquierda a derecha • Pulsa las flechas para moverte o girar 180°
             </div>
 
-            <!-- HUD Superior: Telemetría y Brújula de Pannellum -->
+            <!-- HUD Superior: Telemetría y Estado del Punto -->
             <div class="viewer-hud-top">
               <div class="hud-pill">
-                <span id="hud-scene-badge" class="badge-tech">PANNELLUM // CUARTO.JPG</span>
-                <span id="hud-scene-name" style="color:var(--text-highlight); font-weight:700;">Estación Museo de Dibujo Técnico</span>
+                <span id="hud-scene-badge" class="badge-tech">SALA 01 • PLANTA BAJA</span>
+                <span id="hud-scene-name" style="color:var(--text-highlight); font-weight:700;">Punto 1 • Vista Frontal</span>
               </div>
 
               <div class="hud-controls-top">
                 <div class="hud-pill">
                   <span>YAW: <strong id="hud-yaw" style="color:var(--accent-cyan);">0°</strong></span>
                   <span>PITCH: <strong id="hud-pitch" style="color:var(--accent-cyan);">0°</strong></span>
-                  <span>HFOV: <strong id="hud-zoom" style="color:var(--accent-amber);">100°</strong></span>
+                  <span>HFOV: <strong id="hud-zoom" style="color:var(--accent-amber);">65°</strong></span>
                 </div>
               </div>
             </div>
@@ -332,70 +374,58 @@
             <div id="cors-notice" class="cors-warning-banner" style="display:none;">
               <div style="display:flex; align-items:center; gap:0.6rem;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                  <line x1="12" y1="9" x2="12" y2="13"/>
-                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
                 </svg>
-                <span><strong>Aviso de prueba local:</strong> Los navegadores bloquean texturas WebGL bajo <code>file://</code> por CORS. Ejecuta un servidor local (ej: Live Server o <code>python -m http.server 8000</code>).</span>
+                <span><strong>Aviso de prueba local:</strong> Los navegadores bloquean texturas WebGL bajo
+                  <code>file://</code> por CORS. Ejecuta un servidor local (ej: Live Server o
+                  <code>python -m http.server 8000</code>).</span>
               </div>
-              <button class="btn btn-sm btn-amber" onclick="openTechnicalDrawingModal('formatos')">
-                Ver Estación Técnica
+              <button class="btn btn-sm btn-amber" type="button" onclick="document.getElementById('cors-notice').style.display='none'">
+                Ocultar
               </button>
             </div>
 
-            <!-- HUD Inferior: Selector de Posiciones y Herramientas -->
+            <!-- HUD Inferior: Selector de Puntos de la Sala y Herramientas -->
             <div class="viewer-hud-bottom">
-              <!-- Botones de Enfoque Rápido a las Estaciones del Museo -->
-              <div class="scene-selector-bar" role="group" aria-label="Enfocar estación">
-                <button class="scene-btn active" data-look="formatos">
-                  📐 Estación Formatos A4
-                </button>
-                <button class="scene-btn" data-look="acotacion">
-                  📏 Estación Acotación
-                </button>
-                <button class="scene-btn" data-look="lineas">
-                  ✏️ Estación Líneas ISO
-                </button>
-                <button class="scene-btn" data-look="general">
-                  🌐 Vista General
-                </button>
+              <!-- Botones de Acceso Rápido a los 3 Puntos de la Sala -->
+              <div id="tour-points-bar" class="scene-selector-bar" role="group" aria-label="Puntos del Laboratorio planta baja">
+                <button class="scene-btn active" data-point="punto1">1. Punto 1 (Entrada)</button>
+                <button class="scene-btn" data-point="punto2">2. Punto 2 (Centro)</button>
+                <button class="scene-btn" data-point="punto3">3. Punto 3 (Fondo)</button>
               </div>
 
               <!-- Herramientas de Control del Visor Pannellum -->
-              <div class="viewport-toolbar" role="toolbar" aria-label="Controles del visor 360">
+              <div class="viewport-toolbar" role="toolbar" aria-label="Controles del visor">
                 <button id="btn-zoom-in" class="tool-btn" title="Acercar zoom (+)" aria-label="Acercar zoom">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"/>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    <line x1="11" y1="8" x2="11" y2="14"/>
-                    <line x1="8" y1="11" x2="14" y2="11"/>
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
                   </svg>
                 </button>
 
                 <button id="btn-zoom-out" class="tool-btn" title="Alejar zoom (-)" aria-label="Alejar zoom">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"/>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    <line x1="8" y1="11" x2="14" y2="11"/>
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
                   </svg>
                 </button>
 
-                <button id="btn-reset-view" class="tool-btn" title="Centrar cámara" aria-label="Centrar orientación">
+                <button id="btn-reset-view" class="tool-btn" title="Centrar vista" aria-label="Centrar orientación">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-                  </svg>
-                </button>
-
-                <button id="btn-autorotate" class="tool-btn" title="Rotación automática" aria-label="Activar rotación automática">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
                   </svg>
                 </button>
 
                 <button id="btn-fullscreen" class="tool-btn" title="Pantalla completa" aria-label="Pantalla completa">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                    <path
+                      d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
                   </svg>
                 </button>
               </div>
@@ -403,12 +433,159 @@
           </div>
         </div>
 
-        <!-- ==========================================
-             SUBVISTA B: MUSEO DE DIBUJO TÉCNICO CAD
-             ========================================== -->
-        <div id="subview-museum" class="museum-container">
-          <!-- Filtros de Categoría -->
-          <div class="blueprint-filters" role="group" aria-label="Filtrar planos por especialidad">
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------
+         VISTA 3: GALERÍA DE PLANOS (CARGA, VISTA PREVIA Y ESPECIFICACIONES)
+         -------------------------------------------------------------------- -->
+    <section id="galeria" class="view-section" aria-labelledby="gallery-heading">
+      <div class="container">
+
+        <!-- Encabezado de la Galería -->
+        <div class="tour-view-header">
+          <div class="tour-header-titles">
+            <span class="badge-tech">REPOSITORIO DE INGENIERÍA CAD</span>
+            <h1 id="gallery-heading" class="section-title">Galería y Archivo de Planos</h1>
+            <p class="section-desc">
+              Explora la vista previa de cada plano técnico o sube nuevos diseños. Haz clic sobre cualquier plano para abrir su ventana exclusiva con todas sus especificaciones.
+            </p>
+          </div>
+
+          <button id="btn-toggle-upload" class="btn btn-primary" type="button" aria-expanded="false" aria-controls="upload-blueprint-panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Subir Nuevo Plano
+          </button>
+        </div>
+
+        <!-- Panel Desplegable para Subir Planos -->
+        <div id="upload-blueprint-panel" class="upload-panel corner-frame" hidden>
+          <div class="upload-panel-header">
+            <div>
+              <span class="badge-tech badge-amber">CARGA DE DOCUMENTACIÓN TÉCNICA</span>
+              <h2 style="font-size:1.25rem; font-weight:800; color:var(--text-highlight); margin-top:0.35rem;">
+                Registrar Plano en la Galería
+              </h2>
+            </div>
+            <button id="btn-close-upload" class="btn-icon" type="button" aria-label="Cerrar panel de carga">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <form id="upload-blueprint-form" class="upload-form-grid">
+            <!-- Zona de Archivo y Vista Previa Inmediata -->
+            <div class="upload-drop-col">
+              <label for="bp-file-input" id="bp-dropzone" class="upload-dropzone">
+                <input type="file" id="bp-file-input" accept="image/*,.svg" class="sr-only-input" required>
+                <div id="bp-dropzone-placeholder" class="dropzone-placeholder">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--accent-cyan);">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span style="font-weight:700; color:var(--text-highlight);">Seleccionar o arrastrar plano</span>
+                  <span style="font-size:0.78rem; color:var(--text-secondary);">Formatos admitidos: SVG, PNG, JPG, WEBP</span>
+                </div>
+                <img id="bp-upload-preview" src="" alt="Vista previa del plano seleccionado" class="upload-preview-img" hidden>
+              </label>
+              <p id="bp-file-name" class="mono" style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.5rem; text-align:center;">
+                Ningún archivo seleccionado
+              </p>
+            </div>
+
+            <!-- Campos de Especificaciones del Plano -->
+            <div class="upload-fields-col">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="bp-title" class="form-label">Nombre del Plano *</label>
+                  <input type="text" id="bp-title" class="form-input" placeholder="Ej: Reductor de Velocidad Helicoidal" required>
+                </div>
+                <div class="form-group">
+                  <label for="bp-code" class="form-label">Código de Plano *</label>
+                  <input type="text" id="bp-code" class="form-input" placeholder="Ej: PLANO: MEC-05B" required>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="bp-category" class="form-label">Especialidad *</label>
+                  <select id="bp-category" class="form-input" required>
+                    <option value="mecanica">Mecánica & Engranajes</option>
+                    <option value="robotica">Robótica & Cinemática</option>
+                    <option value="electronica">Electrónica & Potencia</option>
+                    <option value="neumatica">Sistemas Neumáticos</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bp-scale" class="form-label">Escala *</label>
+                  <input type="text" id="bp-scale" class="form-input" placeholder="Ej: 1:2" required>
+                </div>
+                <div class="form-group">
+                  <label for="bp-format" class="form-label">Formato Lámina *</label>
+                  <select id="bp-format" class="form-input" required>
+                    <option value="A4 (210 × 297 mm)">A4 (210 × 297 mm)</option>
+                    <option value="A3 (297 × 420 mm)" selected>A3 (297 × 420 mm)</option>
+                    <option value="A2 (420 × 594 mm)">A2 (420 × 594 mm)</option>
+                    <option value="A1 (594 × 841 mm)">A1 (594 × 841 mm)</option>
+                    <option value="A0 (841 × 1189 mm)">A0 (841 × 1189 mm)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="bp-norm" class="form-label">Norma Técnica *</label>
+                  <input type="text" id="bp-norm" class="form-input" placeholder="Ej: ISO 128 / DIN" required>
+                </div>
+                <div class="form-group">
+                  <label for="bp-material" class="form-label">Material / Medio</label>
+                  <input type="text" id="bp-material" class="form-input" placeholder="Ej: Acero AISI 1045 / FR-4">
+                </div>
+                <div class="form-group">
+                  <label for="bp-tolerance" class="form-label">Tolerancia General</label>
+                  <input type="text" id="bp-tolerance" class="form-input" placeholder="Ej: ISO 2768-m (±0.05 mm)">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="bp-author" class="form-label">Autor / Área Responsable *</label>
+                  <input type="text" id="bp-author" class="form-input" placeholder="Ej: Equipo Mecatrónica 3°" required>
+                </div>
+                <div class="form-group">
+                  <label for="bp-projection" class="form-label">Sistema de Proyección</label>
+                  <input type="text" id="bp-projection" class="form-input" value="Primer Diedro (ISO-E)">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="bp-description" class="form-label">Descripción y Especificaciones Detalladas *</label>
+                <textarea id="bp-description" class="form-textarea" style="min-height:85px;" placeholder="Describe la función del plano, cotas clave, acabados superficiales o notas de fabricación..." required></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:0.25rem;">
+                <button type="button" id="btn-cancel-upload" class="btn btn-secondary btn-sm">Cancelar</button>
+                <button type="submit" class="btn btn-primary btn-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  Guardar y Publicar Plano
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Barra de Filtros y Contador de Planos -->
+        <div class="gallery-toolbar">
+          <div id="gallery-filters" class="blueprint-filters" style="margin-bottom:0;" role="group" aria-label="Filtrar planos de la galería">
             <button class="filter-pill active" data-filter="all">Todos los Planos</button>
             <button class="filter-pill" data-filter="mecanica">Mecánica & Engranajes</button>
             <button class="filter-pill" data-filter="robotica">Robótica & Cinemática</button>
@@ -416,19 +593,23 @@
             <button class="filter-pill" data-filter="neumatica">Sistemas Neumáticos</button>
           </div>
 
-          <!-- Cuadrícula Dinámica de Planos Normalizados -->
-          <div id="blueprint-grid" class="blueprint-grid"></div>
+          <div class="mono" style="font-size:0.8rem; color:var(--text-secondary);">
+            PLANOS VISIBLES: <strong id="gallery-count" style="color:var(--accent-cyan);">0</strong>
+          </div>
         </div>
+
+        <!-- Cuadrícula de Vista Previa de Planos -->
+        <div id="gallery-grid" class="blueprint-grid"></div>
 
       </div>
     </section>
 
     <!-- --------------------------------------------------------------------
-         VISTA 3: NOSOTROS (INSTITUCIONAL, CRÉDITOS Y PROPÓSITO)
+         VISTA 4: NOSOTROS (INSTITUCIONAL, CRÉDITOS Y PROPÓSITO)
          -------------------------------------------------------------------- -->
     <section id="nosotros" class="view-section" aria-labelledby="about-heading">
       <div class="container">
-        
+
         <!-- Encabezado Institucional -->
         <div class="about-hero">
           <span class="badge-tech">CRÉDITOS Y PROPÓSITO ACADÉMICO</span>
@@ -436,7 +617,9 @@
             Mecatrónica Educativa de Alta Precisión
           </h1>
           <p class="section-desc">
-            Este proyecto constituye un entorno de vinculación pedagógica y tecnológica desarrollado por estudiantes y docentes del bachillerato técnico vocacional. Su propósito es preservar, exhibir y promover las competencias formativas en automatización industrial.
+            Este proyecto constituye un entorno de vinculación pedagógica y tecnológica desarrollado por estudiantes y
+            docentes del bachillerato técnico vocacional. Su propósito es preservar, exhibir y promover las competencias
+            formativas en automatización industrial.
           </p>
         </div>
 
@@ -446,26 +629,36 @@
           <div class="purpose-card corner-frame">
             <h2 class="purpose-title">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
               </svg>
               Propósito Académico
             </h2>
             <p class="feature-text">
-              Fomentar el Aprendizaje Basado en Proyectos (ABP) articulando disciplinas fundamentales de la ingeniería contemporánea en un marco de trabajo interdisciplinario y riguroso:
+              Fomentar el Aprendizaje Basado en Proyectos (ABP) articulando disciplinas fundamentales de la ingeniería
+              contemporánea en un marco de trabajo interdisciplinario y riguroso:
             </p>
             <ul class="purpose-list">
               <li class="purpose-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Dibujo Técnico Normalizado:</strong> Comprensión y estandarización bajo normas internacionales ISO y DIN de planos 2D y tolerancias geométricas (GD&T).</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span><strong>Dibujo Técnico Normalizado:</strong> Comprensión y estandarización bajo normas
+                  internacionales ISO y DIN de planos 2D y tolerancias geométricas (GD&T).</span>
               </li>
               <li class="purpose-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Modelado 3D y CAD/CAM:</strong> Representación digital de ensamblajes mecánicos, simulación cinemática y preparación de mecanizado asistido.</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span><strong>Modelado 3D y CAD/CAM:</strong> Representación digital de ensamblajes mecánicos,
+                  simulación cinemática y preparación de mecanizado asistido.</span>
               </li>
               <li class="purpose-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Programación Frontend y WebGL:</strong> Desarrollo de interfaces web accesibles, livianas y reactivas sin dependencias complejas.</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span><strong>Programación Frontend y WebGL:</strong> Desarrollo de interfaces web accesibles, livianas
+                  y reactivas sin dependencias complejas.</span>
               </li>
             </ul>
           </div>
@@ -474,11 +667,11 @@
           <div class="purpose-card corner-frame">
             <h2 class="purpose-title">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="22" y1="12" x2="18" y2="12"/>
-                <line x1="6" y1="12" x2="2" y2="12"/>
-                <line x1="12" y1="6" x2="12" y2="2"/>
-                <line x1="12" y1="22" x2="12" y2="18"/>
+                <circle cx="12" cy="12" r="10" />
+                <line x1="22" y1="12" x2="18" y2="12" />
+                <line x1="6" y1="12" x2="2" y2="12" />
+                <line x1="12" y1="6" x2="12" y2="2" />
+                <line x1="12" y1="22" x2="12" y2="18" />
               </svg>
               Objetivos Estratégicos
             </h2>
@@ -487,16 +680,25 @@
             </p>
             <ul class="purpose-list">
               <li class="purpose-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Democratización del Patrimonio:</strong> Permitir que futuros alumnos, padres y empresas conozcan la infraestructura técnica del colegio desde cualquier lugar.</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span><strong>Democratización del Patrimonio:</strong> Permitir que futuros alumnos, padres y empresas
+                  conozcan la infraestructura técnica del colegio desde cualquier lugar.</span>
               </li>
               <li class="purpose-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Memoria Histórica Técnica:</strong> Rescatar planos dibujados a mano con estilógrafo y preservarlos junto a diseños paramétricos contemporáneos.</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span><strong>Memoria Histórica Técnica:</strong> Rescatar planos dibujados a mano con estilógrafo y
+                  preservarlos junto a diseños paramétricos contemporáneos.</span>
               </li>
               <li class="purpose-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span><strong>Foco en Industria 4.0:</strong> Integrar conceptos de gemelos digitales, IoT, robótica colaborativa y manufactura avanzada en el plan de estudios.</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span><strong>Foco en Industria 4.0:</strong> Integrar conceptos de gemelos digitales, IoT, robótica
+                  colaborativa y manufactura avanzada en el plan de estudios.</span>
               </li>
             </ul>
           </div>
@@ -546,7 +748,8 @@
         <div class="section-head">
           <span class="badge-tech">TALENTO ESTUDIANTIL Y DOCENTE</span>
           <h2 class="section-title">Créditos del Equipo de Desarrollo</h2>
-          <p class="section-desc">Conoce a los docentes e integrantes del equipo técnico responsable del levantamiento digital, diseño y programación.</p>
+          <p class="section-desc">Conoce a los docentes e integrantes del equipo técnico responsable del levantamiento
+            digital, diseño y programación.</p>
         </div>
 
         <div class="team-grid">
@@ -555,7 +758,8 @@
             <div class="team-avatar">ING</div>
             <span class="team-role">Docente Asesor & Coordinación</span>
             <h3 class="team-name">Ing. Carlos R. Morales</h3>
-            <p class="team-bio">Coordinador del área de mecatrónica, especialista en automatización PLC y verificación de especificaciones técnicas industriales.</p>
+            <p class="team-bio">Coordinador del área de mecatrónica, especialista en automatización PLC y verificación
+              de especificaciones técnicas industriales.</p>
           </div>
 
           <!-- Miembro 2 -->
@@ -563,7 +767,8 @@
             <div class="team-avatar" style="color:var(--accent-amber); border-color:var(--border-amber);">UI</div>
             <span class="team-role">Líder Frontend & UX</span>
             <h3 class="team-name">Valentina Ortiz L.</h3>
-            <p class="team-bio">Estudiante del último año. Arquitectura de interfaces, diseño responsivo, accesibilidad web y lógica de navegación del gemelo digital.</p>
+            <p class="team-bio">Estudiante del último año. Arquitectura de interfaces, diseño responsivo, accesibilidad
+              web y lógica de navegación del gemelo digital.</p>
           </div>
 
           <!-- Miembro 3 -->
@@ -571,7 +776,8 @@
             <div class="team-avatar">CAD</div>
             <span class="team-role">Modelado 3D & Dibujo Técnico</span>
             <h3 class="team-name">Mateo Gómez P.</h3>
-            <p class="team-bio">Digitalización de la planoteca histórica, estandarización de planos CAD y elaboración de diagramas de tolerancia mecánica.</p>
+            <p class="team-bio">Digitalización de la planoteca histórica, estandarización de planos CAD y elaboración de
+              diagramas de tolerancia mecánica.</p>
           </div>
 
           <!-- Miembro 4 -->
@@ -579,7 +785,8 @@
             <div class="team-avatar" style="color:var(--accent-green); border-color:rgba(16,185,129,0.3);">ROB</div>
             <span class="team-role">Robótica & Fotogrametría</span>
             <h3 class="team-name">Sebastián R. Silva</h3>
-            <p class="team-bio">Levantamiento espacial de los talleres, programación cinemática de brazos articulados y documentación fotográfica 360°.</p>
+            <p class="team-bio">Levantamiento espacial de los talleres, programación cinemática de brazos articulados y
+              documentación fotográfica 360°.</p>
           </div>
         </div>
 
@@ -587,14 +794,17 @@
         <div class="contact-section-box corner-frame">
           <div style="text-align:center;">
             <span class="badge-tech">COMUNICACIÓN CON EL DEPARTAMENTO</span>
-            <h2 class="section-title" style="margin-top:0.5rem; font-size:1.6rem;">¿Deseas una visita guiada o colaborar?</h2>
-            <p class="section-desc">Envía tu consulta o solicitud de recorrido presencial directamente al taller de mecatrónica.</p>
+            <h2 class="section-title" style="margin-top:0.5rem; font-size:1.6rem;">¿Deseas una visita guiada o
+              colaborar?</h2>
+            <p class="section-desc">Envía tu consulta o solicitud de recorrido presencial directamente al taller de
+              mecatrónica.</p>
           </div>
 
           <form id="institutional-contact-form" class="contact-form">
             <div class="form-group">
               <label for="contact-name" class="form-label">Nombre Completo o Institución</label>
-              <input type="text" id="contact-name" class="form-input" placeholder="Ej: Ing. María Fernández / Colegio Aliado" required>
+              <input type="text" id="contact-name" class="form-input"
+                placeholder="Ej: Ing. María Fernández / Colegio Aliado" required>
             </div>
 
             <div class="form-group">
@@ -604,7 +814,7 @@
 
             <div class="form-group">
               <label for="contact-interest" class="form-label">Área de Interés Principal</label>
-              <select id="contact-interest" class="form-input" style="background:#080c14;">
+              <select id="contact-interest" class="form-input">
                 <option value="visita">Solicitud de Visita Técnica Guiada</option>
                 <option value="donacion">Vinculación Empresarial / Pasantías</option>
                 <option value="consulta">Consulta Técnica sobre los Planos CAD</option>
@@ -614,13 +824,14 @@
 
             <div class="form-group">
               <label for="contact-message" class="form-label">Mensaje o Detalle de la Solicitud</label>
-              <textarea id="contact-message" class="form-textarea" placeholder="Escribe aquí tu consulta o el motivo del contacto..." required></textarea>
+              <textarea id="contact-message" class="form-textarea"
+                placeholder="Escribe aquí tu consulta o el motivo del contacto..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="22" y1="2" x2="11" y2="13"/>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
               </svg>
               Enviar Mensaje al Departamento
             </button>
@@ -650,7 +861,8 @@
             </div>
           </div>
           <p class="footer-desc">
-            Plataforma institucional de recorrido virtual y museo digital de ingeniería mecatrónica desarrollada por la comunidad educativa.
+            Plataforma institucional de recorrido virtual y museo digital de ingeniería mecatrónica desarrollada por la
+            comunidad educativa.
           </p>
           <div>
             <span class="badge-tech">ESTADO OPERACIONAL: ACTIVO</span>
@@ -663,30 +875,8 @@
           <ul class="footer-links">
             <li><a href="#inicio" data-navigate="inicio">Inicio / Bienvenida</a></li>
             <li><a href="#colegio-3d" data-navigate="colegio-3d">Recorrido Virtual 360°</a></li>
-            <li><a href="#colegio-3d" data-navigate="colegio-3d">Museo de Planos CAD</a></li>
+            <li><a href="#galeria" data-navigate="galeria">Galería de Planos</a></li>
             <li><a href="#nosotros" data-navigate="nosotros">Nosotros y Créditos</a></li>
-          </ul>
-        </div>
-
-        <!-- Columna 3: Especialidades -->
-        <div>
-          <h4 class="footer-heading">Especialidades</h4>
-          <ul class="footer-links">
-            <li><a href="#colegio-3d" data-navigate="colegio-3d">Mecanizado CNC Didáctico</a></li>
-            <li><a href="#colegio-3d" data-navigate="colegio-3d">Robótica y Servomecanismos</a></li>
-            <li><a href="#colegio-3d" data-navigate="colegio-3d">Electroneumática y PLC</a></li>
-            <li><a href="#colegio-3d" data-navigate="colegio-3d">Diseño Paramétrico 3D</a></li>
-          </ul>
-        </div>
-
-        <!-- Columna 4: Normativas y Estándares -->
-        <div>
-          <h4 class="footer-heading">Normas Técnicas</h4>
-          <ul class="footer-links">
-            <li><span style="color:var(--text-secondary); font-size:0.85rem;">ISO 128 / Dibujo Mecánico</span></li>
-            <li><span style="color:var(--text-secondary); font-size:0.85rem;">ISO 1219 / Neumática e Hidráulica</span></li>
-            <li><span style="color:var(--text-secondary); font-size:0.85rem;">IEC 61131 / Controladores PLC</span></li>
-            <li><span style="color:var(--text-secondary); font-size:0.85rem;">W3C / Accesibilidad Web WCAG</span></li>
           </ul>
         </div>
       </div>
@@ -712,12 +902,13 @@
       <div class="modal-header">
         <div class="modal-title-wrap">
           <span id="modal-hs-code" class="badge-tech">COD-00</span>
-          <span id="modal-hs-category" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary);">Categoría</span>
+          <span id="modal-hs-category"
+            style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary);">Categoría</span>
         </div>
         <button class="btn-icon" onclick="closeHotspotModal()" aria-label="Cerrar ventana">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
@@ -731,7 +922,8 @@
           Descripción detallada del equipo y su función técnica en el laboratorio de mecatrónica.
         </p>
 
-        <h3 style="font-size:0.85rem; font-family:var(--font-mono); color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.05em; margin-top:0.5rem;">
+        <h3
+          style="font-size:0.85rem; font-family:var(--font-mono); color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.05em; margin-top:0.5rem;">
           Especificaciones de Ingeniería:
         </h3>
 
@@ -743,8 +935,8 @@
       <div class="modal-footer">
         <button id="btn-play-audio" class="btn btn-secondary btn-sm">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
           </svg>
           Audioguía Técnica
         </button>
@@ -756,7 +948,8 @@
   </div>
 
   <!-- Modal Especializado: Estación del Museo de Dibujo Técnico y Normas ISO -->
-  <div id="modal-technical-drawing" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-td-title">
+  <div id="modal-technical-drawing" class="modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="modal-td-title">
     <div class="modal-window modal-tech-window">
       <div class="modal-header">
         <div class="modal-title-wrap">
@@ -765,8 +958,8 @@
         </div>
         <button class="btn-icon" onclick="closeTechnicalDrawingModal()" aria-label="Cerrar estación de dibujo técnico">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
@@ -795,7 +988,10 @@
         <!-- Pestaña 1: Formatos de Lámina (ISO 216 / ISO 5457) -->
         <div id="tab-formatos" class="modal-tab-pane active" role="tabpanel">
           <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.6;">
-            La serie <strong>ISO 216 (Norma DIN 476)</strong> estandariza los formatos de lámina a partir del formato base <strong>A0</strong> (cuya superficie es exactamente <strong>1 m²</strong>). La proporción entre lados es geométrica: <span class="code-badge">1 : √2 (1 : 1.4142)</span>, permitiendo que al doblar un formato a la mitad por su lado mayor, se obtenga el formato inmediato siguiente conservando intacta su proporción.
+            La serie <strong>ISO 216 (Norma DIN 476)</strong> estandariza los formatos de lámina a partir del formato
+            base <strong>A0</strong> (cuya superficie es exactamente <strong>1 m²</strong>). La proporción entre lados
+            es geométrica: <span class="code-badge">1 : √2 (1 : 1.4142)</span>, permitiendo que al doblar un formato a
+            la mitad por su lado mayor, se obtenga el formato inmediato siguiente conservando intacta su proporción.
           </p>
 
           <div class="table-responsive">
@@ -846,11 +1042,14 @@
           <div class="drawing-concept-grid">
             <div class="drawing-concept-card">
               <h4>Márgenes de Archivo</h4>
-              <p>Margen izquierdo obligatorio de <strong>20 mm</strong> para perforación y encuadernado. Márgenes superior, inferior y derecho de <strong>10 mm</strong> (reducibles a <strong>5 mm</strong> en A4).</p>
+              <p>Margen izquierdo obligatorio de <strong>20 mm</strong> para perforación y encuadernado. Márgenes
+                superior, inferior y derecho de <strong>10 mm</strong> (reducibles a <strong>5 mm</strong> en A4).</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Doblado Normalizado</h4>
-              <p>Todo plano de formato superior (A0, A1, A2, A3) debe plegarse según la norma <strong>UNE 1027 / ISO 5457</strong> para quedar reducido exactamente al tamaño <strong>A4</strong> con el cajetín siempre visible en el anverso.</p>
+              <p>Todo plano de formato superior (A0, A1, A2, A3) debe plegarse según la norma <strong>UNE 1027 / ISO
+                  5457</strong> para quedar reducido exactamente al tamaño <strong>A4</strong> con el cajetín siempre
+                visible en el anverso.</p>
             </div>
           </div>
         </div>
@@ -858,25 +1057,35 @@
         <!-- Pestaña 2: Acotación y Tolerancias (ISO 129-1) -->
         <div id="tab-acotacion" class="modal-tab-pane" role="tabpanel">
           <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.6;">
-            La acotación es el conjunto de líneas, cifras, flechas y símbolos que definen sin ambigüedad la geometría y dimensiones de una pieza según la norma <strong>ISO 129-1</strong>.
+            La acotación es el conjunto de líneas, cifras, flechas y símbolos que definen sin ambigüedad la geometría y
+            dimensiones de una pieza según la norma <strong>ISO 129-1</strong>.
           </p>
 
           <div class="drawing-concept-grid">
             <div class="drawing-concept-card">
               <h4>Elementos de Cota</h4>
-              <p>• <strong>Línea de cota:</strong> Paralela a la arista, separada mínimo 8 mm de la pieza.<br>• <strong>Líneas auxiliares:</strong> Sobrepasan 2 a 3 mm la línea de cota.<br>• <strong>Flecha:</strong> Punta con ángulo de 15° a 30° rellena.<br>• <strong>Cifra de cota:</strong> Valor numérico en milímetros.</p>
+              <p>• <strong>Línea de cota:</strong> Paralela a la arista, separada mínimo 8 mm de la pieza.<br>•
+                <strong>Líneas auxiliares:</strong> Sobrepasan 2 a 3 mm la línea de cota.<br>• <strong>Flecha:</strong>
+                Punta con ángulo de 15° a 30° rellena.<br>• <strong>Cifra de cota:</strong> Valor numérico en
+                milímetros.</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Símbolos Universales</h4>
-              <p>• <span class="code-badge">Ø</span> Diámetro (ej: Ø 45 mm)<br>• <span class="code-badge">R</span> Radio de acuerdo o curvatura (ej: R 12 mm)<br>• <span class="code-badge">□</span> Sección cuadrada (ej: □ 25 mm)<br>• <span class="code-badge">SØ</span> Superficie esférica (ej: SØ 60 mm)<br>• <span class="code-badge">× 45°</span> Achaflanado a 45 grados.</p>
+              <p>• <span class="code-badge">Ø</span> Diámetro (ej: Ø 45 mm)<br>• <span class="code-badge">R</span> Radio
+                de acuerdo o curvatura (ej: R 12 mm)<br>• <span class="code-badge">□</span> Sección cuadrada (ej: □ 25
+                mm)<br>• <span class="code-badge">SØ</span> Superficie esférica (ej: SØ 60 mm)<br>• <span
+                  class="code-badge">× 45°</span> Achaflanado a 45 grados.</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Tolerancias Dimensionales</h4>
-              <p>Especifican la variación admisible de medida: <span class="code-badge">50 ±0.02 mm</span> o según ajustes y tolerancias del sistema ISO (ej: <strong>Ø 30 H7/g6</strong> para ajustes de eje-agujero en rodamientos).</p>
+              <p>Especifican la variación admisible de medida: <span class="code-badge">50 ±0.02 mm</span> o según
+                ajustes y tolerancias del sistema ISO (ej: <strong>Ø 30 H7/g6</strong> para ajustes de eje-agujero en
+                rodamientos).</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Reglas Fundamentales</h4>
-              <p>1. No duplicar cotas innecesarias.<br>2. Acotar siempre sobre vistas donde la forma sea más clara.<br>3. Evitar el cruce entre líneas de cota y líneas auxiliares.</p>
+              <p>1. No duplicar cotas innecesarias.<br>2. Acotar siempre sobre vistas donde la forma sea más
+                clara.<br>3. Evitar el cruce entre líneas de cota y líneas auxiliares.</p>
             </div>
           </div>
         </div>
@@ -884,25 +1093,31 @@
         <!-- Pestaña 3: Líneas y Proyección Diédrica (ISO 128 / ISO 5456) -->
         <div id="tab-lineas" class="modal-tab-pane" role="tabpanel">
           <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.6;">
-            La norma <strong>ISO 128-20</strong> regula el grosor y tipo de trazo, mientras que la <strong>ISO 5456-2</strong> establece la proyección ortogonal diédrica para representar objetos tridimensionales en 2D.
+            La norma <strong>ISO 128-20</strong> regula el grosor y tipo de trazo, mientras que la <strong>ISO
+              5456-2</strong> establece la proyección ortogonal diédrica para representar objetos tridimensionales en
+            2D.
           </p>
 
           <div class="drawing-concept-grid">
             <div class="drawing-concept-card">
               <h4>Línea Continua Gruesa</h4>
-              <p>Trazo de <strong>0.50 mm a 0.70 mm</strong>. Se emplea para representar todas las aristas y contornos visibles exteriores del elemento mecánico.</p>
+              <p>Trazo de <strong>0.50 mm a 0.70 mm</strong>. Se emplea para representar todas las aristas y contornos
+                visibles exteriores del elemento mecánico.</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Línea de Trazos Fina</h4>
-              <p>Trazo de <strong>0.25 mm a 0.35 mm</strong>. Representa contornos y aristas ocultas dentro de la pieza (taladros ciegos, ranuras internas).</p>
+              <p>Trazo de <strong>0.25 mm a 0.35 mm</strong>. Representa contornos y aristas ocultas dentro de la pieza
+                (taladros ciegos, ranuras internas).</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Trazo y Punto Fino</h4>
-              <p>Trazo de <strong>0.25 mm</strong>. Indica ejes de revolución, centros de simetría y planos de corte seccional.</p>
+              <p>Trazo de <strong>0.25 mm</strong>. Indica ejes de revolución, centros de simetría y planos de corte
+                seccional.</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Método Europeo (ISO-E)</h4>
-              <p>Proyección en el primer diedro: El objeto se sitúa entre el observador y el plano. Identificado en el cajetín con el <strong>símbolo de cono truncado</strong>.</p>
+              <p>Proyección en el primer diedro: El objeto se sitúa entre el observador y el plano. Identificado en el
+                cajetín con el <strong>símbolo de cono truncado</strong>.</p>
             </div>
           </div>
         </div>
@@ -910,17 +1125,22 @@
         <!-- Pestaña 4: Cuadro de Rotulación / Cajetín (ISO 7200) -->
         <div id="tab-cajetin" class="modal-tab-pane" role="tabpanel">
           <p style="color:var(--text-secondary); font-size:0.92rem; line-height:1.6;">
-            El cuadro de rotulación (cajetín de títulos) según <strong>ISO 7200</strong> se ubica siempre en la esquina inferior derecha de la zona de dibujo, con una anchura máxima estandarizada de <strong>180 mm</strong>.
+            El cuadro de rotulación (cajetín de títulos) según <strong>ISO 7200</strong> se ubica siempre en la esquina
+            inferior derecha de la zona de dibujo, con una anchura máxima estandarizada de <strong>180 mm</strong>.
           </p>
 
           <div class="drawing-concept-grid">
             <div class="drawing-concept-card">
               <h4>Campos de Identificación</h4>
-              <p>• <strong>Título de la pieza:</strong> Nombre técnico oficial.<br>• <strong>Número de plano:</strong> Código de archivo institucional.<br>• <strong>Propietario legal:</strong> Colegio Técnico // Especialidad de Mecatrónica.</p>
+              <p>• <strong>Título de la pieza:</strong> Nombre técnico oficial.<br>• <strong>Número de plano:</strong>
+                Código de archivo institucional.<br>• <strong>Propietario legal:</strong> Colegio Técnico //
+                Especialidad de Mecatrónica.</p>
             </div>
             <div class="drawing-concept-card">
               <h4>Campos Técnicos</h4>
-              <p>• <strong>Escala:</strong> Principal (ej: 1:1, 1:2.5, 5:1).<br>• <strong>Unidad de medida:</strong> Milímetros (mm).<br>• <strong>Tolerancia general:</strong> Norma ISO 2768-m.<br>• <strong>Material:</strong> Acero AISI 4140, Bronce fosforado, etc.</p>
+              <p>• <strong>Escala:</strong> Principal (ej: 1:1, 1:2.5, 5:1).<br>• <strong>Unidad de medida:</strong>
+                Milímetros (mm).<br>• <strong>Tolerancia general:</strong> Norma ISO 2768-m.<br>•
+                <strong>Material:</strong> Acero AISI 4140, Bronce fosforado, etc.</p>
             </div>
           </div>
         </div>
@@ -930,14 +1150,15 @@
       <div class="modal-footer" style="justify-content:space-between;">
         <button id="btn-audio-guide-td" class="btn btn-secondary btn-sm">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
           </svg>
           Audioguía de la Estación
         </button>
 
         <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-secondary btn-sm" onclick="closeTechnicalDrawingModal(); openBlueprintModal('mec-01');">
+          <button class="btn btn-secondary btn-sm"
+            onclick="closeTechnicalDrawingModal(); openBlueprintModal('mec-01');">
             Ver Plano Relacionado
           </button>
           <button class="btn btn-primary btn-sm" onclick="closeTechnicalDrawingModal()">
@@ -948,7 +1169,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: Inspección y Cota de Planos Técnicos CAD -->
+  <!-- Modal 2: Ventana Exclusiva del Plano con Vista Previa y Especificaciones Completas -->
   <div id="modal-blueprint" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-bp-title">
     <div class="modal-window modal-blueprint-window">
       <div class="modal-header">
@@ -959,41 +1180,74 @@
           </h3>
         </div>
 
-        <div style="display:flex; align-items:center; gap:0.5rem;">
+        <div class="modal-bp-actions-top">
+          <!-- Controles de Zoom -->
+          <div class="bp-zoom-controls" role="group" aria-label="Control de aumento">
+            <button class="btn btn-secondary btn-sm" onclick="zoomBlueprint(-0.2)" title="Alejar plano">-</button>
+            <span id="modal-bp-zoom-label" class="mono" style="font-size:0.75rem; color:var(--text-highlight); min-width:44px; text-align:center;">100%</span>
+            <button class="btn btn-secondary btn-sm" onclick="zoomBlueprint(0.2)" title="Acercar plano">+</button>
+            <button class="btn btn-secondary btn-sm" onclick="resetBlueprintZoom()" title="Restablecer zoom">1:1</button>
+          </div>
+
           <!-- Modos de visualización -->
-          <button class="btn btn-secondary btn-sm" onclick="setBlueprintMode('blueprint')" title="Modo Azul Blueprint">Azul</button>
-          <button class="btn btn-secondary btn-sm" onclick="setBlueprintMode('cad')" title="Modo Oscuro CAD">CAD Invertido</button>
-          <button class="btn btn-secondary btn-sm" onclick="setBlueprintMode('light')" title="Modo Papel Claro">Papel Claro</button>
+          <button class="btn btn-secondary btn-sm" onclick="setBlueprintMode('blueprint')"
+            title="Modo Azul Blueprint">Azul</button>
+          <button class="btn btn-secondary btn-sm" onclick="setBlueprintMode('cad')" title="Modo Oscuro CAD">CAD</button>
+          <button class="btn btn-secondary btn-sm" onclick="setBlueprintMode('light')" title="Modo Papel Claro">Claro</button>
 
           <button class="btn-icon" onclick="closeBlueprintModal()" aria-label="Cerrar visor de plano">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           </button>
         </div>
       </div>
 
-      <div class="blueprint-zoom-stage">
-        <img id="modal-bp-image" src="" alt="Plano técnico ampliado">
+      <!-- Cuerpo Dividido: Plano Ampliado + Panel Exclusivo de Especificaciones -->
+      <div class="blueprint-modal-layout">
+        <div class="blueprint-zoom-stage">
+          <img id="modal-bp-image" src="" alt="Plano técnico ampliado">
+        </div>
+
+        <aside class="blueprint-specs-sidebar" aria-label="Especificaciones técnicas del plano">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <span class="badge-tech">FICHA TÉCNICA COMPLETA</span>
+            <span id="modal-bp-category-badge" class="badge-tech badge-amber">MECATRÓNICA</span>
+          </div>
+
+          <p id="modal-bp-desc" class="bp-sidebar-desc"></p>
+
+          <div id="modal-bp-specs-grid" class="bp-specs-list">
+            <!-- Llenado dinámico vía JS con todas las especificaciones -->
+          </div>
+
+          <div id="modal-bp-notes-box" class="bp-notes-box">
+            <h4>Notas de Ingeniería y Verificación</h4>
+            <ul id="modal-bp-notes-list"></ul>
+          </div>
+        </aside>
       </div>
 
       <div class="modal-footer" style="justify-content:space-between;">
-        <span class="mono" style="font-size:0.75rem; color:var(--text-secondary);">
+        <span id="modal-bp-footer-norm" class="mono" style="font-size:0.75rem; color:var(--text-secondary);">
           NORMATIVA ISO 5456 // PROYECCIÓN PRIMER DIEDRO (MÉTODO EUROPEO)
         </span>
 
         <div style="display:flex; gap:0.5rem;">
+          <button id="btn-delete-bp" class="btn btn-secondary btn-sm" style="color:var(--accent-red); border-color:rgba(220,38,38,0.35); display:none;" onclick="deleteCurrentBlueprint()">
+            Eliminar Plano
+          </button>
           <button class="btn btn-secondary btn-sm" onclick="triggerDownload()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            Descargar SVG Vectorial
+            Descargar Plano
           </button>
           <button class="btn btn-primary btn-sm" onclick="closeBlueprintModal()">
-            Cerrar Inspección
+            Cerrar Ventana
           </button>
         </div>
       </div>
@@ -1002,10 +1256,11 @@
 
   <!-- Componente Toast de Notificación -->
   <div id="toast-msg" class="toast-msg" role="status" aria-live="polite">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--accent-cyan);">
-      <circle cx="12" cy="12" r="10"/>
-      <line x1="12" y1="16" x2="12" y2="12"/>
-      <line x1="12" y1="8" x2="12.01" y2="8"/>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      style="color:var(--accent-cyan);">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="16" x2="12" y2="12" />
+      <line x1="12" y1="8" x2="12.01" y2="8" />
     </svg>
     <span class="toast-text">Notificación del sistema</span>
   </div>
@@ -1013,8 +1268,11 @@
   <!-- Pannellum 360 Viewer JS via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
+  <!-- Configuración editable de Salas, Puntos y Coordenadas del Recorrido -->
+  <script src="js/tour-data.js"></script>
+
   <!-- Script Principal de la Aplicación -->
   <script src="js/app.js"></script>
 </body>
-</html>
 
+</html>
